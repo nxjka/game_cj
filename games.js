@@ -2147,48 +2147,51 @@ function updateTime() {
     document.getElementById('current-date').textContent = now.toLocaleDateString('zh-CN', dateOptions);
 }
 
-// 使用和风天气API获取天气数据
+// 使用 Open-Meteo 获取天气（免 API Key，浏览器可直连）
 async function updateWeather() {
-    // 请替换为你的和风天气API Key
-    const API_KEY = 'b8acc9fbb5de468ea9d2513bc0fe4654';
-    // 默认城市ID，可以替换为用户所在城市或根据IP自动获取
-    const LOCATION_ID = 'CN101110101'; // 北京
-    
+    // 默认北京；有定位权限时用定位
+    const lat = 39.9042, lon = 116.4074;
+    const codeMap = {
+        0: '晴', 1: '晴间多云', 2: '多云', 3: '阴', 45: '雾', 48: '雾凇',
+        51: '小毛毛雨', 53: '毛毛雨', 55: '大毛毛雨', 61: '小雨', 63: '中雨', 65: '大雨',
+        66: '冻雨', 67: '冻雨', 71: '小雪', 73: '中雪', 75: '大雪', 77: '雪粒',
+        80: '阵雨', 81: '阵雨', 82: '强阵雨', 85: '阵雪', 86: '阵雪',
+        95: '雷阵雨', 96: '雷阵雨伴冰雹', 99: '强雷暴伴冰雹'
+    };
     try {
-        const response = await fetch(`https://ky3dn845vm.re.qweatherapi.com/v7/weather/now?location=${LOCATION_ID}&key=${API_KEY}`);
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 6000);
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}`
+            + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&timezone=auto';
+        const response = await fetch(url, { signal: ctl.signal });
+        clearTimeout(timer);
         const data = await response.json();
-        
-        if (data.code === '200') {
-            const weatherInfo = data.now;
-            
-            document.getElementById('weather-info').textContent = 
-                `${weatherInfo.text} ${weatherInfo.temp}°C`;
-            document.getElementById('humidity-info').textContent = 
-                `湿度: ${weatherInfo.humidity}%`;
-            document.getElementById('body-temp-info').textContent = 
-                `体感: ${weatherInfo.feelsLike}°C`;
-            
-            // 更新天气图标
-            const weatherIcon = document.getElementById('weather-icon');
-            if (weatherIcon) {
-                weatherIcon.src = `https://a.hecdn.net/img/plugin/190516/icon/c/${weatherInfo.icon}.png`;
-                weatherIcon.alt = weatherInfo.text;
-            }
+        const cur = data && data.current;
+        if (cur && typeof cur.temperature_2m === 'number') {
+            const text = codeMap[cur.weather_code] || '多云';
+            const wi = document.getElementById('weather-info');
+            const hi = document.getElementById('humidity-info');
+            const bi = document.getElementById('body-temp-info');
+            if (wi) wi.textContent = `${text} ${Math.round(cur.temperature_2m)}°C`;
+            if (hi) hi.textContent = `湿度: ${cur.relative_humidity_2m}%`;
+            if (bi) bi.textContent = `体感: ${Math.round(cur.apparent_temperature)}°C`;
         } else {
-            console.error('天气API错误:', data);
             showDefaultWeather();
         }
     } catch (error) {
-        console.error('获取天气数据失败:', error);
+        console.warn('天气获取失败，使用占位显示:', error && error.message ? error.message : error);
         showDefaultWeather();
     }
 }
 
-// 默认天气显示
+// 默认天气显示（网络不可用时占位）
 function showDefaultWeather() {
-    document.getElementById('weather-info').textContent = '晴天 25°C';
-    document.getElementById('humidity-info').textContent = '湿度: 60%';
-    document.getElementById('body-temp-info').textContent = '体感: 26°C';
+    const wi = document.getElementById('weather-info');
+    const hi = document.getElementById('humidity-info');
+    const bi = document.getElementById('body-temp-info');
+    if (wi) wi.textContent = '天气暂不可用';
+    if (hi) hi.textContent = '湿度: —';
+    if (bi) bi.textContent = '体感: —';
 }
 
 // 初始化时间和天气

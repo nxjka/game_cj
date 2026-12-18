@@ -68,7 +68,10 @@ body{
 .sechead h2{margin:0;font-size:13px;letter-spacing:.1em;color:#c7d6ea;font-weight:600}
 .sechead span{font-size:11.5px;color:var(--dim)}
 .sechead .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-.row{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.row{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 8px}
+.row::-webkit-scrollbar{height:6px}
+.row::-webkit-scrollbar-track{background:transparent}
+.row::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:99px}
 .chip{flex:none;display:flex;align-items:center;gap:9px;padding:9px 13px 9px 10px;border-radius:12px;cursor:pointer;
   background:var(--card2);border:1px solid rgba(255,255,255,.07);color:var(--tx);text-decoration:none;transition:.15s;max-width:230px}
 .chip:hover{border-color:var(--acc);background:rgba(74,168,255,.12);transform:translateY(-1px)}
@@ -122,6 +125,12 @@ body{
   .search kbd{display:none}
 }
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+/* 深色细滚动条 */
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+*::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:content-box}
 </style>
 </head>
 <body>
