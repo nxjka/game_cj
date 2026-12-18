@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "NOMAD 网页库",
+  "note": "页面目录：Hub 的「网页库」卡片与 library.html 都读这份文件；新增页面没收录时会自动扫描补全。",
+  "items": [
+    {"file": "set.html", "name": "网页计算器", "desc": "科学计算、历史记录、键盘输入", "cat": "工具", "icon": "🧮", "color": "#f5c542"},
+    {"file": "zhuan.html", "name": "全能单位转换器", "desc": "长度 / 重量 / 温度 / 实时汇率换算", "cat": "工具", "icon": "📐", "color": "#6fd3ff"},
+    {"file": "bm.html", "name": "汉字编码解码", "desc": "汉字与各类编码互转查询", "cat": "工具", "icon": "🔤", "color": "#9fd6ff"},
+    {"file": "jsonget.html", "name": "JSON 工具箱", "desc": "JSON 分析、解构、格式化与转换", "cat": "工具", "icon": "🧩", "color": "#54d6a8"},
+    {"file": "wen.html", "name": "随机数据生成器", "desc": "按需生成随机测试数据文件", "cat": "工具", "icon": "🎲", "color": "#b58cff"},
+    {"file": "解压缩.html", "name": "压缩 / 解压", "desc": "DEFLATE 分段压缩解压，支持文件夹", "cat": "工具", "icon": "📦", "color": "#ffb648"},
+    {"file": "book.html", "name": "TXT 阅读器", "desc": "多功能纯文本阅读器", "cat": "工具", "icon": "📖", "color": "#e0a458"},
+    {"file": "rpgdata.html", "name": "RPG 数据检测", "desc": "RPG 存档 JSON 检测并转 Excel", "cat": "工具", "icon": "🗺️", "color": "#79a8ff"},
+    {"file": "pass.html", "name": "五语星渊翻译", "desc": "五种语言互译工具", "cat": "工具", "icon": "🌐", "color": "#8fd0ff"},
+    {"file": "new world.html", "name": "概念编织语 CWL", "desc": "概念编织语翻译界面", "cat": "工具", "icon": "🧵", "color": "#b58cff"},
+    {"file": "exe.html", "name": "SafeEXE 运行平台", "desc": "在线运行 Windows 程序的演示页", "cat": "工具", "icon": "🖥️", "color": "#93a6c4"},
+
+    {"file": "huihua.html", "name": "绘图工具", "desc": "完整画板：多画笔、历史记录", "cat": "绘图与视觉", "icon": "🎨", "color": "#ff8a8a"},
+    {"file": "huihua_improved.html", "name": "绘图工具 · 改进版", "desc": "更轻量的画板", "cat": "绘图与视觉", "icon": "🖌️", "color": "#ff9f43"},
+    {"file": "huitu.html", "name": "函数绘图", "desc": "多函数曲线绘制", "cat": "绘图与视觉", "icon": "📈", "color": "#54d6a8"},
+    {"file": "weidu.html", "name": "3D 维度变换", "desc": "三维旋转与投影可视化", "cat": "绘图与视觉", "icon": "🧊", "color": "#6fd3ff"},
+    {"file": "zhuanghjh.html", "name": "像素画生成器", "desc": "高密度像素艺术图生成", "cat": "绘图与视觉", "icon": "🖼️", "color": "#b58cff"},
+    {"file": "to.html", "name": "随机星球地图", "desc": "每次刷新生成一个全新世界", "cat": "绘图与视觉", "icon": "🪐", "color": "#79a8ff"},
+    {"file": "sb.html", "name": "3D 火花", "desc": "鼠标跟随的粒子火花秀", "cat": "绘图与视觉", "icon": "✨", "color": "#ffcf5c"},
+    {"file": "tuiouip.html", "name": "四季更替", "desc": "四季自然韵律展示", "cat": "绘图与视觉", "icon": "🍂", "color": "#e0a458"},
+
+    {"file": "koptop.html", "name": "滚动轨迹 · 梦幻轨道", "desc": "3D 跑酷 + 抽卡 / 商城 / 装备", "cat": "游戏与娱乐", "icon": "🎮", "color": "#ff8a8a"},
+    {"file": "滚动的天空.html", "name": "滚动轨迹 · 完全体", "desc": "完整版：轨道、抽卡、背包、存档", "cat": "游戏与娱乐", "icon": "🕹️", "color": "#ff9f43"},
+    {"file": "xiaoniao.html", "name": "飞翔小鸟", "desc": "经典躲避障碍小游戏", "cat": "游戏与娱乐", "icon": "🐦", "color": "#ffcf5c"},
+    {"file": "only.html", "name": "宇宙探索", "desc": "交互式天文地图，NASA 数据", "cat": "游戏与娱乐", "icon": "🔭", "color": "#6fd3ff"},
+    {"file": "hk.html", "name": "黑客矩阵", "desc": "赛博终端风格数字体验", "cat": "游戏与娱乐", "icon": "🕶️", "color": "#3ddc97"},
+    {"file": "so.html", "name": "系统锁定", "desc": "安全验证小游戏：解除系统锁定", "cat": "游戏与娱乐", "icon": "🔒", "color": "#ff6b6b"},
+    {"file": "si.html", "name": "完全错误的网页", "desc": "故意写错的页面，看看能找出多少错", "cat": "游戏与娱乐", "icon": "🧪", "color": "#b58cff"},
+    {"file": "deep.html", "name": "FOOL", "desc": "极简彩蛋页", "cat": "游戏与娱乐", "icon": "🃏", "color": "#ff6b6b"},
+    {"file": "huixinzhuangdiqiu.html", "name": "城市末日", "desc": "彗星撞地球前的互动故事", "cat": "游戏与娱乐", "icon": "☄️", "color": "#ff8a8a"},
+
+    {"file": "DLgame.html", "name": "语言加密与矩阵图像", "desc": "文本加密 + 矩阵图像转换", "cat": "加密与安全", "icon": "🔐", "color": "#54d6a8"},
+    {"file": "jamim.html", "name": "对话加解密", "desc": "对话内容加密 / 解密", "cat": "加密与安全", "icon": "💬", "color": "#79a8ff"},
+    {"file": "nnnnnnnn.html", "name": "汉字加密分析", "desc": "汉字加密与数据分析系统", "cat": "加密与安全", "icon": "🀄", "color": "#ff9f43"},
+    {"file": "index.html", "name": "量子安全认证", "desc": "原网页库的量子认证门（旧版入口）", "cat": "加密与安全", "icon": "⚛️", "color": "#8fd0ff"},
+
+    {"file": "weee.html", "name": "ZJ150 配置工具", "desc": "高压电源配置工具", "cat": "工程与硬件", "icon": "⚡", "color": "#ffcf5c"},
+    {"file": "hex-writer.html", "name": "ZJ150 Modbus 生成器", "desc": "Modbus 指令生成（文件编辑版）", "cat": "工程与硬件", "icon": "🔧", "color": "#ffb648"},
+    {"file": "make.html", "name": "状态控制器协议", "desc": "仿真 / 硬件双格式协议生成器", "cat": "工程与硬件", "icon": "📡", "color": "#54d6a8"},
+
+    {"file": "al.html", "name": "AI 聊天助手", "desc": "智能 AI 对话助手", "cat": "AI 与创作", "icon": "🤖", "color": "#6fd3ff"},
+    {"file": "dp.html", "name": "AI 调用示例", "desc": "前端直接调用 AI 的示例页", "cat": "AI 与创作", "icon": "🧠", "color": "#b58cff"},
+
+    {"file": "in.html", "name": "my world · 科技版", "desc": "网页库旧版导航门户", "cat": "导航", "icon": "🌍", "color": "#54d6a8"},
+    {"file": "sp.html", "name": "视频网站导航", "desc": "常用视频站点一站直达", "cat": "导航", "icon": "📺", "color": "#ff8a8a"},
+    {"file": "zy.html", "name": "设计资源导航", "desc": "设计师常用工具与素材站", "cat": "导航", "icon": "🎯", "color": "#f5c542"}
+  ]
+}

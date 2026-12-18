@@ -727,6 +727,12 @@
     <!-- 粒子效果库 -->
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script>
+        // 在 NOMAD Hub 内打开时：登录已经由 Hub 统一接管（window.__HUB_USER__ 由服务端注入），
+        // 旧版"量子认证"只是前端写死的本地口令，这里直接放行到网页库首页。
+        // 直接部署在 GitHub Pages（没有 Hub 注入）时保持原样，仍走下面的旧登录门。
+        if (window.__HUB_USER__) { window.location.replace('library.html'); }
+    </script>
+    <script>
         // 初始化粒子背景
         document.addEventListener('DOMContentLoaded', function() {
             particlesJS('particles-js', {
