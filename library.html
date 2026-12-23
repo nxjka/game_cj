@@ -131,6 +131,38 @@ body{
 *::-webkit-scrollbar-track{background:transparent}
 *::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:99px;border:2px solid transparent;background-clip:content-box}
 *::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:content-box}
+
+/* ---- 3.7 交互与流畅增强 ---- */
+::selection{background:rgba(74,168,255,.36);color:#fff}
+:focus-visible{outline:2px solid rgba(74,168,255,.78);outline-offset:2px}
+body{transition:opacity .16s ease}
+body.leaving{opacity:0}
+.hero .ghost{flex:none;padding:9px 13px;border-radius:12px;font-weight:600}
+.hero .ghost:disabled{opacity:.45;cursor:not-allowed}
+.search{transition:border-color .16s,box-shadow .16s}
+.cat{transition:color .15s,border-color .15s,background .2s,transform .12s}
+.cat:active{transform:scale(.97)}
+.card{content-visibility:auto;contain-intrinsic-size:auto 96px}
+.grid.noanim .card{animation:none}
+.grid.noanim .card:hover{transform:translateY(-2px)}
+.card .ic{transition:transform .18s ease,color .18s}
+.card:hover .ic{transform:scale(1.08) rotate(-3deg)}
+.card .fav{transition:color .15s,background .15s,transform .15s}
+.card .fav:hover{transform:scale(1.12)}
+.hintbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.2px;color:#7f93b0;margin:-8px 2px 16px}
+.hintbar kbd{font:10.5px/1.5 ui-monospace,Consolas,monospace;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:rgba(255,255,255,.03)}
+.hintbar .dot{opacity:.4}
+/* 骨架屏 */
+.card.skel{pointer-events:none;animation:none;background:rgba(20,29,43,.5);border-color:rgba(255,255,255,.05);min-height:96px}
+.card.skel .ic{background:rgba(255,255,255,.06);border-color:transparent;color:transparent}
+.sk{position:relative;overflow:hidden;border-radius:6px;background:rgba(255,255,255,.07);height:12px;margin-top:6px}
+.sk.t1{width:56%;height:13px;margin-top:0}
+.sk.t2{width:88%}
+.sk.t3{width:34%}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transform:translateX(-100%);animation:skShine 1.25s infinite}
+@keyframes skShine{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion: reduce){.sk::after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -154,9 +186,11 @@ body{
       <kbd>/</kbd>
     </label>
     <div class="stats" id="stats">读取中…</div>
+    <button class="ghost" id="btnRandom" type="button" title="从当前筛选结果里随机打开一个页面">🎲 随机一个</button>
   </div>
 
   <nav class="cats" id="cats"></nav>
+  <div class="hintbar"><kbd>/</kbd> 搜索 <span class="dot">·</span> <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 选择卡片 <span class="dot">·</span> <kbd>Enter</kbd> 打开 <span class="dot">·</span> <kbd>Esc</kbd> 清空 <span class="dot">·</span> 点击 ☆ 收藏</div>
 
   <section class="sec" id="secFav" hidden>
     <div class="sechead"><h2>★ 我的收藏</h2><span id="favCount"></span><i class="line"></i></div>
@@ -245,6 +279,7 @@ body{
     S.favs = (d.favorites || []).slice();
     S.recent = (d.recent || []).slice();
     S.ready = true;
+    leaving = false;
     render();
   }
 
@@ -304,12 +339,17 @@ body{
     }
   }
 
+  var leaving = false;
   function openPage(file){
+    if (leaving) return;
+    leaving = true;
     if (!HUB) {
       S.recent = [{file: file, at: Date.now()}].concat(S.recent.filter(function(r){ return r.file !== file; })).slice(0, 12);
       lsSet('hubLibRecent', S.recent);
     }
-    window.location.href = pageUrl(file);
+    try { document.body.classList.add('leaving'); } catch (e) {}
+    var target = pageUrl(file);
+    setTimeout(function(){ window.location.href = target; }, 110);
   }
 
   function byFile(file){
@@ -329,7 +369,7 @@ body{
       b.type = 'button';
       b.appendChild(document.createTextNode(c[1]));
       b.appendChild(el('em', null, String(c[2])));
-      b.onclick = function(){ S.cat = c[0]; render(); };
+      b.onclick = function(){ S.cat = c[0]; renderCats(); renderGrid(true); try { var g = $('allTitle'); if (g && g.getBoundingClientRect().top < 0) g.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} };
       box.appendChild(b);
     });
   }
@@ -393,19 +433,9 @@ body{
     });
   }
 
-  function render(){
-    var items = S.items;
-    $('stats').innerHTML = '';
-    $('stats').appendChild(document.createTextNode('共 '));
-    $('stats').appendChild(el('b', null, String(items.length)));
-    $('stats').appendChild(document.createTextNode(' 个页面 · ' + S.cats.length + ' 个分类'));
-
-    renderCats();
-    renderRow('favRow', 'secFav', S.favs, 'favCount');
-    renderRow('recentRow', 'secRecent', S.recent.map(function(r){ return r.file; }), 'recentCount');
-
-    var q = (S.q || '').trim().toLowerCase();
-    var favSet = {};
+  var animTimer = 0;
+  function currentList(){
+    var items = S.items, q = (S.q || '').trim().toLowerCase(), favSet = {};
     S.favs.forEach(function(f){ favSet[f] = 1; });
     var list = items.filter(function(it){
       if (S.cat === '__fav') { if (!favSet[it.file]) return false; }
@@ -414,34 +444,118 @@ body{
       return true;
     });
     list.sort(function(a, b){ return (favSet[b.file] ? 1 : 0) - (favSet[a.file] ? 1 : 0); });
-
+    return list;
+  }
+  function updateStats(match){
+    $('stats').innerHTML = '';
+    $('stats').appendChild(document.createTextNode('共 '));
+    $('stats').appendChild(el('b', null, String(S.items.length)));
+    $('stats').appendChild(document.createTextNode(' 个页面 · ' + S.cats.length + ' 个分类'));
+    if (match != null && match !== S.items.length) {
+      $('stats').appendChild(document.createTextNode(' · 命中 '));
+      $('stats').appendChild(el('b', null, String(match)));
+    }
+  }
+  function renderGrid(anim){
+    var list = currentList();
+    var q = (S.q || '').trim().toLowerCase();
     var title = '全部页面';
     if (S.cat === '__fav') title = '★ 我的收藏';
     else if (S.cat) title = S.cat;
     if (q) title += ' · 搜索“' + S.q.trim() + '”';
     $('allTitle').textContent = title;
     $('allCount').textContent = list.length + ' 个';
+    updateStats(list.length);
+    var btn = $('btnRandom'); if (btn) btn.disabled = !list.length;
 
     var grid = $('grid');
+    grid.classList.toggle('noanim', !anim);
+    if (grid.children.length > 160) grid.innerHTML = '';
     grid.innerHTML = '';
     if (!list.length) {
       grid.appendChild(el('div', 'empty', q || S.cat ? '没有匹配的页面，换个关键词或分类试试' : '目录还是空的'));
       return;
     }
-    list.forEach(function(it, i){ grid.appendChild(renderCard(it, i)); });
+    var frag = document.createDocumentFragment();
+    list.forEach(function(it, i){ frag.appendChild(renderCard(it, anim ? i : 0)); });
+    grid.appendChild(frag);
+  }
+  function render(){
+    renderCats();
+    renderRow('favRow', 'secFav', S.favs, 'favCount');
+    renderRow('recentRow', 'secRecent', S.recent.map(function(r){ return r.file; }), 'recentCount');
+    renderGrid(true);
+  }
+  function showSkeleton(){
+    var grid = $('grid');
+    grid.innerHTML = '';
+    var html = '';
+    for (var i = 0; i < 8; i++) {
+      html += '<div class="card skel"><div class="ic"></div><div class="body"><div class="sk t1"></div><div class="sk t2"></div><div class="sk t3"></div></div></div>';
+    }
+    grid.innerHTML = html;
+  }
+  function focusCardByDelta(cur, dir){
+    var cards = Array.prototype.slice.call($('grid').querySelectorAll('.card:not(.skel)'));
+    if (!cards.length) return;
+    var idx = cards.indexOf(cur);
+    if (idx < 0) { cards[0].focus(); return; }
+    var cols = 1, top0 = cards[0].getBoundingClientRect().top;
+    for (var i = 0; i < cards.length; i++) if (Math.abs(cards[i].getBoundingClientRect().top - top0) < 4) cols += 1; else break;
+    cols -= 1; if (cols < 1) cols = 1;
+    var n = idx;
+    if (dir === 'right') n = Math.min(cards.length - 1, idx + 1);
+    else if (dir === 'left') n = Math.max(0, idx - 1);
+    else if (dir === 'down') n = Math.min(cards.length - 1, idx + cols);
+    else if (dir === 'up') n = Math.max(0, idx - cols);
+    try { cards[n].focus({ preventScroll: true }); cards[n].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { cards[n].focus(); }
   }
 
   // ---------------------------------------------------------------- 事件
-  $('q').addEventListener('input', function(){ S.q = this.value; if (S.ready) render(); });
-  document.addEventListener('keydown', function(e){
-    if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); }
-    if (e.key === 'Escape' && document.activeElement === $('q')) { $('q').value = ''; S.q = ''; render(); $('q').blur(); }
+  var qTimer = 0;
+  $('q').addEventListener('input', function(){
+    var v = this.value;
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function(){ S.q = v; if (S.ready) renderGrid(false); }, 55);
   });
-  // 从页面返回（含 bfcache 恢复）时刷新收藏 / 最近使用
-  window.addEventListener('pageshow', function(){ if (HUB) load(); });
+  $('q').addEventListener('keydown', function(e){
+    if (e.key === 'Enter') {
+      var list = currentList();
+      if (list.length) { e.preventDefault(); openPage(list[0].file); }
+    } else if (e.key === 'ArrowDown') {
+      var first = $('grid').querySelector('.card');
+      if (first) { e.preventDefault(); first.focus(); }
+    }
+  });
+  $('btnRandom').addEventListener('click', function(){
+    var list = currentList();
+    if (!list.length) { toast('当前筛选下没有可打开的页面'); return; }
+    openPage(list[Math.floor(Math.random() * list.length)].file);
+  });
+  $('grid').addEventListener('keydown', function(e){
+    var card = e.target && e.target.closest ? e.target.closest('.card') : null;
+    if (!card) return;
+    var map = { ArrowRight: 'right', ArrowLeft: 'left', ArrowDown: 'down', ArrowUp: 'up' };
+    if (map[e.key]) { e.preventDefault(); focusCardByDelta(card, map[e.key]); }
+  });
+  document.addEventListener('keydown', function(e){
+    var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+    var inField = tag === 'input' || tag === 'textarea' || tag === 'select';
+    if (e.key === '/' && document.activeElement !== $('q') && !inField) { e.preventDefault(); $('q').focus(); $('q').select(); }
+    if (e.key === 'Escape' && document.activeElement === $('q')) {
+      $('q').value = ''; S.q = ''; renderGrid(false); $('q').blur();
+    }
+    if (e.key === 'ArrowDown' && document.activeElement === $('q')) {
+      var first = $('grid').querySelector('.card');
+      if (first) { e.preventDefault(); first.focus(); }
+    }
+  });
+  // 从页面返回（含 bfcache 恢复）时刷新收藏 / 最近使用，并清除淡出状态
+  window.addEventListener('pageshow', function(){ leaving = false; try { document.body.classList.remove('leaving'); } catch (e) {} if (HUB) load(); });
   document.addEventListener('visibilitychange', function(){ if (HUB && !document.hidden) load(); });
 
   renderWho();
+  showSkeleton();
   load();
 })();
 </script>

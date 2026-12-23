@@ -328,7 +328,59 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
   .sigil{width:46px; height:46px; font-size:23px}
   .two{grid-template-columns:1fr}
 }
+
+/* ---------- 错题本（3.10） ---------- */
+.qzBook{margin-top:14px}
+.quizModes .chip em{font-style:normal;margin-left:4px;font-size:10.5px;font-weight:700;opacity:.75;font-variant-numeric:tabular-nums}
+.quizModes .chip:disabled{opacity:.4;cursor:not-allowed}
+.wbList{display:flex;flex-direction:column;gap:6px;max-height:268px;overflow-y:auto;padding-right:2px;scrollbar-width:thin}
+.wbItem{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);transition:border-color .15s,background .15s}
+.wbItem:hover{border-color:var(--line2);background:rgba(140,165,255,.08)}
+.wbMain{flex:1;min-width:0;font-size:12.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.55}
+.wbMain b{font-weight:650;color:var(--tx);word-break:break-word}
+.wbTag{flex:none;font-size:10.5px;font-weight:700;color:#ffd0d6;background:rgba(255,125,142,.14);border:1px solid rgba(255,125,142,.28);padding:1px 8px;border-radius:99px}
+.wbAns{color:var(--ok);font-size:12px;word-break:break-word}
+.wbEmpty{padding:12px 8px;color:var(--dim);font-size:12.5px;text-align:center;line-height:1.7}
+.wbCount{font-size:11.5px;color:var(--dim);margin-left:4px}
+.qzActs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.qzSummary .qzActs .btn.pri{box-shadow:0 8px 22px rgba(120,140,255,.3)}
+@media(max-width:680px){.quizBar{gap:8px}.quizModes{width:100%}.wbMain{font-size:12px}}
+/* ---------- 练习场（3.9） ---------- */
+.quizBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.quizStats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.quizStats b{color:var(--tx);font-weight:750;font-variant-numeric:tabular-nums;margin:0 1px}
+.quizModes{display:flex;gap:6px;flex-wrap:wrap}
+.quizModes .chip{cursor:pointer}
+.quizCard{margin-top:14px;min-height:260px;display:flex;flex-direction:column}
+.qzPrompt{font-size:clamp(20px,3vw,30px);font-weight:750;line-height:1.4;margin:8px 0 4px;font-family:var(--exotic);letter-spacing:.01em;word-break:break-word}
+.qzPrompt.zh{font-family:var(--ui)}
+.qzSub{font-size:12px;color:var(--dim);margin-bottom:16px}
+.qzOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:620px){.qzOptions{grid-template-columns:1fr}}
+.qzOpt{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--tx);font-size:14px;font-weight:600;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;font-family:inherit}
+.qzOpt:hover:not(:disabled){border-color:var(--line2);background:rgba(140,165,255,.12);transform:translateY(-1px)}
+.qzOpt kbd{flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;
+  font-size:11px;font-weight:700;color:var(--dim);background:rgba(255,255,255,.06);border:1px solid var(--line);font-family:var(--ui)}
+.qzOpt.ok{border-color:rgba(95,227,161,.7);background:rgba(95,227,161,.14);color:#d8ffef}
+.qzOpt.ok kbd{color:#0b2016;background:var(--ok);border-color:transparent}
+.qzOpt.bad{border-color:rgba(255,125,142,.7);background:rgba(255,125,142,.13);color:#ffd9de}
+.qzOpt.bad kbd{color:#2a0a0e;background:var(--bad);border-color:transparent}
+.qzOpt:disabled{cursor:default;opacity:.92}
+.qzFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.qzFoot .btn[hidden]{display:none!important}
+.qzFb{font-size:12.5px;font-weight:600;color:var(--dim);min-height:20px;line-height:1.6;flex:1;min-width:180px}
+.qzFb.ok{color:var(--ok)}.qzFb.bad{color:var(--bad)}
+.qzProg{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:14px}
+.qzProg i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--linqi),var(--acc),var(--acc2));transition:width .25s}
+.qzSummary{text-align:center;padding:18px 10px 8px}
+.qzSummary b{display:block;font-size:clamp(28px,5vw,42px);font-weight:800;color:var(--ok);line-height:1.2}
+.qzSummary p{margin:8px 0 16px;color:var(--dim);font-size:13px}
+@media(max-width:680px){.tabs{flex-wrap:wrap;width:100%;overflow-x:visible}.tab{padding:7px 11px;font-size:12.4px;flex:1 1 auto;justify-content:center}}
+.qzHint{font-size:11.5px;color:var(--dim2);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.qzOpt,.qzProg i{transition:none!important}}
 </style>
+<link rel="stylesheet" href="skin.css">
 </head>
 <body>
 <div class="wrap">
@@ -355,6 +407,9 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
     </button>
     <button class="tab" data-tab="forge" role="tab" aria-selected="false">
       <svg viewBox="0 0 24 24"><path d="M12 3.5l1.8 4.6 4.7 1.8-4.7 1.8L12 16.3l-1.8-4.6-4.7-1.8 4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>造词工坊
+    </button>
+    <button class="tab" data-tab="quiz" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24"><path d="M9 8.2a3.2 3.2 0 1 1 4.6 2.9c-.9.5-1.6 1.1-1.6 2.1"/><circle cx="12" cy="17.6" r="1"/><rect x="4" y="3.5" width="16" height="17" rx="3"/></svg>练习
     </button>
   </nav>
 
@@ -447,7 +502,7 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
     </div>
 
     <div class="card cardPad" style="margin-bottom:14px">
-      <div class="sectionTitle"><span class="dot" style="background:var(--acc)"></span>原版核心词根 → 本系统五语 <small>保留原页的 5 个词根与语义，并扩展到 174 个同源词</small></div>
+      <div class="sectionTitle"><span class="dot" style="background:var(--acc)"></span>原版核心词根 → 本系统五语 <small>保留原页的 5 个词根与语义，并扩展到 <span id="lexTotalTxt">—</span> 个同源词</small></div>
       <div class="tableWrap">
         <table class="legacyTable"><thead><tr><th>原词根</th><th>林栖语</th><th>熵寂语</th><th>轮回语</th><th>逻各斯语</th><th>混沌语</th></tr></thead><tbody id="legacyBody"></tbody></table>
       </div>
@@ -461,8 +516,16 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
       </div>
     </div>
 
+    <div class="card cardPad" style="margin-bottom:14px">
+      <div class="sectionTitle"><span class="dot" style="background:var(--acc2); box-shadow:0 0 10px var(--acc2)"></span>词缀与形态速查 <small>五语统一规则 · 由引擎配置实时生成</small></div>
+      <div class="tableWrap">
+        <table class="natTable"><thead><tr><th>语法项</th><th>林栖语</th><th>熵寂语</th><th>轮回语</th><th>混沌语</th></tr></thead><tbody id="morphTable"></tbody></table>
+      </div>
+      <p class="subtle" style="margin:10px 2px 0">同一词根按「核心词干 → 派生五语词形 → 句法后缀（格 / 体 / 数 / 否定 / 疑问）」三级规则生成；逻各斯语不落后缀，改为 <code>∃变量 [ 谓词合取 ]</code> 形式化表达，可与常用语言互译往返。数词后接名词时自动按数量处理复数 / 量词（如三棵树 / Three trees）。</p>
+    </div>
+
     <div class="card cardPad">
-      <div class="sectionTitle"><span class="dot" style="background:var(--ok); box-shadow:0 0 10px var(--ok)"></span>常用短语库 <small>任何语言 → 任何语言精确匹配（12 条）</small></div>
+      <div class="sectionTitle"><span class="dot" style="background:var(--ok); box-shadow:0 0 10px var(--ok)"></span>常用短语库 <small>任何语言 → 任何语言精确匹配（<span id="phraseTotalTxt">—</span> 条）</small></div>
       <div class="phraseGrid" id="phrasebook"></div>
     </div>
   </section>
@@ -505,6 +568,39 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ================= 练习场 ================= -->
+  <section class="panel" id="panel-quiz">
+    <div class="card cardPad">
+      <div class="sectionTitle"><span class="dot" style="background:var(--warn); box-shadow:0 0 10px var(--warn)"></span>星渊练习场 <small>词义 · 词形 · 短语 · 错题复习，每轮 10 题；答错自动收入错题本，答对移出</small></div>
+      <div class="quizBar">
+        <div class="quizStats">
+          <span>题目 <b id="qzNo">1</b> / <span id="qzTotal">10</span></span>
+          <span>答对 <b id="qzCorrect">0</b></span>
+          <span>连击 <b id="qzStreak">0</b></span>
+          <span>最佳连击 <b id="qzBest">0</b></span>
+        </div>
+        <div class="quizModes" id="qzModes" role="tablist" aria-label="题型">
+          <button class="chip on" data-mode="mix" type="button">混合</button>
+          <button class="chip" data-mode="meaning" type="button">词义</button>
+          <button class="chip" data-mode="form" type="button">词形</button>
+          <button class="chip" data-mode="phrase" type="button">短语</button>
+          <button class="chip" data-mode="review" type="button">错题复习 <em id="qzWrongCount">0</em></button>
+        </div>
+      </div>
+    </div>
+    <div class="card cardPad quizCard" id="qzCard">
+      <div id="qzBody"></div>
+      <div class="qzProg"><i id="qzProgBar"></i></div>
+    </div>
+    <div class="card cardPad qzBook" id="qzBookCard">
+      <div class="sectionTitle"><span class="dot" style="background:var(--bad); box-shadow:0 0 10px var(--bad)"></span>错题本 <small>答错的题自动收录，复习时答对一次即移出 · 只存本机</small>
+        <button class="mini" id="qzBookClear" type="button" style="margin-left:auto">清空错题本</button>
+      </div>
+      <div class="wbList" id="qzBookList"></div>
+    </div>
+    <p class="qzHint">提示：键盘 1–4 选择答案，回车 / 空格进入下一题；顶部「错题复习」只练错题本里的内容；最佳连击与错题本都保存在本机浏览器。</p>
   </section>
 
   <footer class="footer">
@@ -582,6 +678,8 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
       '<div class="stat"><b>' + s.languages + '</b><span>互译语言</span></div>' +
       '<div class="stat"><b>' + (s.languages * (s.languages - 1)) + '</b><span>翻译方向</span></div>' +
       '<div class="stat"><b>' + s.phrases + '</b><span>常用短语</span></div>';
+    if ($('lexTotalTxt')) $('lexTotalTxt').textContent = s.concepts;
+    if ($('phraseTotalTxt')) $('phraseTotalTxt').textContent = s.phrases;
   }
   function initSelects() {
     $('selFrom').innerHTML = langOptions(state.from);
@@ -756,7 +854,7 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
   function openDetail(id) {
     var d = X.wordDetail(id); if (!d) return;
     $('dmTitle').textContent = d.zh + ' · ' + d.en;
-    $('dmSub').textContent = (POS_LABEL[d.pos] || d.pos) + ' · 词根 ' + d.root + (d.custom ? ' · 自造词' : '');
+    $('dmSub').textContent = (POS_LABEL[d.pos] || d.pos) + ' · 词根 ' + d.root + (d.custom ? ' · 自造词' : '') + (d.numVal != null ? ' · 数词值 ' + d.numVal : '');
     var f = entryForms(d);
     function cell(label, val, color) { return '<div class="mcell"><i>' + esc(label) + '</i><b' + (color ? ' style="color:' + color + '"' : '') + '>' + esc(val) + '</b></div>'; }
     var html = '';
@@ -770,7 +868,7 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
     html += '<div class="detailSect" style="display:flex; gap:8px; flex-wrap:wrap">' +
       '<button class="btn sm pri" type="button" id="dmTry">用中文词试译 →</button>' +
       '<button class="btn sm" type="button" id="dmToLinqi">试译为林栖语</button>' +
-      (d.opp && X.wordDetail(d.opp) ? '<span class="subtle" style="align-self:center">反义概念：' + esc(X.wordDetail(d.opp).zh) + '</span>' : '') +
+      (d.opp && X.wordDetail(d.opp) ? '<button class="btn sm" type="button" id="dmOpp">反义：' + esc(X.wordDetail(d.opp).zh) + ' ↔</button>' : '') +
       '</div>';
     $('dmBody').innerHTML = html;
     $('dmBody').querySelector('#dmTry').onclick = function () {
@@ -781,6 +879,8 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
       closeDetail(); state.from = 'zh'; state.to = 'linqi'; $('selFrom').value = 'zh'; $('selTo').value = 'linqi'; $('srcText').value = d.zh; $('srcCount').textContent = d.zh.length + ' 字'; syncLangUI();
       switchTab('translate'); doTranslate(true); window.scrollTo({ top: 0, behavior: 'smooth' });
     };
+    var oppB = $('dmBody').querySelector('#dmOpp');
+    if (oppB) oppB.onclick = function () { openDetail(d.opp); };
     $('detailMask').classList.add('on'); $('detailMask').setAttribute('aria-hidden', 'false');
     $('dmBody').querySelector('#dmTry').focus({ preventScroll: true });
   }
@@ -842,6 +942,30 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
       var lv = n[0] === 'full' ? '完整句法' : (n[0] === 'basic' ? '基础句法' : '词典 + 基础');
       return '<tr><td>' + esc(m.name + ' · ' + m.badge) + '</td><td><span class="lv ' + n[0] + '">' + lv + '</span></td><td>' + esc(n[1]) + '</td></tr>';
     }).join('');
+    (function () {
+      var host = $('morphTable'); if (!host) return;
+      var cf = X.CON_CFG, L = ['linqi', 'shangji', 'lunhui', 'hundun'];
+      function row(label, fn) { return '<tr><td>' + esc(label) + '</td>' + L.map(function (l) { return '<td class="w ' + l + '">' + esc(String(fn(cf[l], l))) + '</td>'; }).join('') + '</tr>'; }
+      var rows = [
+        row('属格（的）', function (c) { return '…-' + c.gen.replace(/^-/, ''); }),
+        row('位格（在…下）', function (c) { return '-' + c.caseSuffix.under; }),
+        row('向格（向 / 到）', function (c) { return '-' + c.caseSuffix.to; }),
+        row('从格（从）', function (c) { return '-' + c.caseSuffix.from; }),
+        row('伴随（和 / 用）', function (c) { return '-' + c.caseSuffix.with; }),
+        row('复数', function (c) { return c.plural ? '-' + c.plural : '—'; }),
+        row('进行体', function (c) { return '-' + c.aspectSuffix.prog; }),
+        row('将来', function (c) { return '-' + c.aspectSuffix.fut; }),
+        row('过去 / 暮期', function (c) { return '-' + c.aspectSuffix.past; }),
+        row('完成 / 归虚', function (c) { return '-' + c.aspectSuffix.perf; }),
+        row('祈使', function (c) { return '-' + c.aspectSuffix.imp; }),
+        row('否定前缀', function (c) { return c.negPre + '…'; }),
+        row('疑问粒子', function (c) { return c.q; }),
+        row('名词句系词', function (c) { return c.cop; }),
+        row('连词 和 / 或 / 但', function (c) { return c.conj.and + ' / ' + c.conj.or + ' / ' + c.conj.but; }),
+        row('连词 所以 / 如果 / 当', function (c) { return c.conj.so + ' / ' + c.conj.if + ' / ' + c.conj.when; })
+      ];
+      host.innerHTML = rows.join('');
+    })();
     $('phrasebook').innerHTML = X.phrases.map(function (p) {
       var lq = X.translate(p.src, 'en', 'linqi').output || '';
       var sj = X.translate(p.src, 'en', 'shangji').output || '';
@@ -934,6 +1058,283 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
   }
 
   // ---------- tabs & events ----------
+
+  // ---------- 练习场（3.9 / 3.10 错题本） ----------
+  var QZ_KEY = 'xingyuan_quiz_best_v1';
+  var WRONG_KEY = 'xingyuan_wrong_v1';
+  var WRONG_MAX = 60;
+  var QZ_LANG_LABEL = { linqi: '林栖语', shangji: '熵寂语', lunhui: '轮回语' };
+  var QZ_POS_LABEL = { n: '名词', v: '动词', a: '形容词', adv: '副词', pron: '代词', num: '数词' };
+  var QZ_KIND_LABEL = { meaning: '词义', form: '词形', phrase: '短语' };
+  var quiz = { mode: 'mix', total: 10, idx: 0, correct: 0, streak: 0, best: 0, answered: false, done: false, q: null };
+  var wrongBook = [];
+  try { quiz.best = Math.max(0, Number(localStorage.getItem(QZ_KEY)) || 0); } catch (e) {}
+  try {
+    var wbRaw = JSON.parse(localStorage.getItem(WRONG_KEY) || '[]');
+    if (Array.isArray(wbRaw)) {
+      wrongBook = wbRaw.filter(function (w) { return w && w.prompt && Array.isArray(w.options) && w.options.length; }).slice(0, WRONG_MAX);
+    }
+  } catch (e) {}
+  function saveWrongBook() {
+    try { localStorage.setItem(WRONG_KEY, JSON.stringify(wrongBook.slice(0, WRONG_MAX))); }
+    catch (e) { wrongBook = wrongBook.slice(0, 20); try { localStorage.setItem(WRONG_KEY, JSON.stringify(wrongBook)); } catch (e2) {} }
+  }
+  function qzKey(q) { return (q.kind || '') + '|' + (q.prompt || '') + '|' + (q.baseSub || q.sub || ''); }
+  function qzPickedText(q) {
+    var os = (q && q.options) || [];
+    for (var i = 0; i < os.length; i++) if (os[i].ok) return os[i].text;
+    return '';
+  }
+  function addWrong(q) {
+    if (!q || !q.prompt || !q.options) return;
+    var key = q.reviewKey || qzKey(q);
+    var found = -1;
+    for (var i = 0; i < wrongBook.length; i++) if (wrongBook[i].key === key) { found = i; break; }
+    var rec = {
+      key: key, kind: q.kind, prompt: q.prompt, promptZh: !!q.promptZh,
+      sub: q.baseSub || q.sub || '', baseSub: q.baseSub || q.sub || '',
+      options: q.options.map(function (o) { return { text: o.text, ok: !!o.ok }; }),
+      explain: q.explain || '', wrong: 1, ts: Date.now()
+    };
+    if (found >= 0) { rec.wrong = (wrongBook[found].wrong || 1) + 1; rec.ts = Date.now(); wrongBook.splice(found, 1); }
+    wrongBook.unshift(rec);
+    if (wrongBook.length > WRONG_MAX) wrongBook.length = WRONG_MAX;
+    saveWrongBook();
+  }
+  function removeWrongByKey(key) {
+    var before = wrongBook.length;
+    wrongBook = wrongBook.filter(function (w) { return w.key !== key; });
+    if (wrongBook.length !== before) saveWrongBook();
+    return wrongBook.length !== before;
+  }
+  function removeWrongAt(idx) {
+    if (idx >= 0 && idx < wrongBook.length) { wrongBook.splice(idx, 1); saveWrongBook(); }
+  }
+  function clearWrongBook() { wrongBook = []; saveWrongBook(); }
+  function renderWrongBook() {
+    var host = $('qzBookList');
+    var cnt = $('qzWrongCount');
+    if (cnt) cnt.textContent = String(wrongBook.length);
+    var modeBtn = $('qzModes') ? $('qzModes').querySelector('[data-mode="review"]') : null;
+    if (modeBtn) modeBtn.disabled = !wrongBook.length;
+    if ($('qzBookClear')) $('qzBookClear').disabled = !wrongBook.length;
+    if (!host) return;
+    if (!wrongBook.length) {
+      host.innerHTML = '<div class="wbEmpty">还没有错题 —— 练习时答错的题会自动收进来，复习答对后移出。</div>';
+      return;
+    }
+    host.innerHTML = wrongBook.slice(0, 30).map(function (w, i) {
+      return '<div class="wbItem"><div class="wbMain"><span class="wbTag">' + esc(QZ_KIND_LABEL[w.kind] || '题目') + (w.wrong > 1 ? ' ×' + w.wrong : '') + '</span>'
+        + '<b>' + esc(w.prompt) + '</b><span class="wbAns">→ ' + esc(qzPickedText(w)) + '</span></div>'
+        + '<button class="mini" type="button" data-wb-del="' + i + '">移除</button></div>';
+    }).join('') + (wrongBook.length > 30 ? '<div class="wbEmpty">仅显示最近 30 条，共 ' + wrongBook.length + ' 条</div>' : '');
+    Array.prototype.forEach.call(host.querySelectorAll('[data-wb-del]'), function (b) {
+      b.onclick = function () {
+        removeWrongAt(Number(b.getAttribute('data-wb-del')));
+        renderWrongBook();
+        if (quiz.mode === 'review' && !quiz.answered) renderQuiz();
+      };
+    });
+  }
+  function qzShuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function qzPickOthers(pool, n, okFn, textFn) {
+    var out = [], tries = 0;
+    while (out.length < n && tries < 400) {
+      tries++;
+      var c = pool[Math.floor(Math.random() * pool.length)];
+      if (!c || !okFn(c)) continue;
+      var tx = textFn(c);
+      if (!tx || out.indexOf(tx) >= 0) continue;
+      out.push(tx);
+    }
+    return out;
+  }
+  function makeQuestion(mode) {
+    if (mode === 'review') {
+      if (!wrongBook.length) return null;
+      var wr = wrongBook[Math.floor(Math.random() * wrongBook.length)];
+      var ropts = wr.options.map(function (o) { return { text: o.text, ok: !!o.ok }; });
+      return {
+        kind: wr.kind, prompt: wr.prompt, promptZh: !!wr.promptZh,
+        baseSub: wr.sub || '', sub: '错题复习 · ' + (wr.sub || ''), options: qzShuffle(ropts),
+        explain: wr.explain || '', reviewKey: wr.key, fromReview: true
+      };
+    }
+    var lex = X.lexicon();
+    var kinds = mode === 'mix' ? ['meaning', 'form', 'phrase'] : [mode];
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    if (kind === 'phrase') {
+      var ph = X.phrases, p = ph[Math.floor(Math.random() * ph.length)];
+      var right = p.nat.en;
+      var opts = [{ text: right, ok: true }];
+      var seen = {};
+      seen[lower(right)] = 1;
+      var tries = 0;
+      while (opts.length < 4 && tries < 300) {
+        tries++;
+        var q = ph[Math.floor(Math.random() * ph.length)];
+        var t = q.nat.en;
+        if (!t || seen[lower(t)]) continue;
+        seen[lower(t)] = 1;
+        opts.push({ text: t, ok: false });
+      }
+      return {
+        kind: 'phrase', prompt: String(p.nat.zh || '').replace(/[。！？!?.\s]+$/g, ''), promptZh: true,
+        sub: '这句中文用英文怎么说？（短语库）', options: qzShuffle(opts),
+        explain: '参考：' + p.nat.en + ' · 原文：' + p.src
+      };
+    }
+    // 词义 / 词形：随机取一个非数词词条
+    var c = null;
+    for (var k = 0; k < 40; k++) {
+      var t2 = lex[Math.floor(Math.random() * lex.length)];
+      if (t2 && t2.pos !== 'num' && t2.nat && t2.stems) { c = t2; break; }
+    }
+    if (!c) c = lex[0];
+    var langs = ['linqi', 'shangji', 'lunhui'];
+    var lang = langs[Math.floor(Math.random() * langs.length)];
+    if (kind === 'meaning') {
+      var rightZh = c.zh;
+      var opts2 = [{ text: rightZh, ok: true }];
+      var seen2 = {}; seen2[rightZh] = 1;
+      var others = qzPickOthers(lex, 3, function (x) { return x && x.zh && !seen2[x.zh]; }, function (x) { return x.zh; });
+      others.forEach(function (t) { seen2[t] = 1; opts2.push({ text: t, ok: false }); });
+      return {
+        kind: 'meaning', prompt: c.stems[lang], promptZh: false,
+        sub: QZ_LANG_LABEL[lang] + ' · ' + (QZ_POS_LABEL[c.pos] || c.pos) + '　这个词对应哪个概念？',
+        options: qzShuffle(opts2),
+        explain: '正确：' + c.zh + '（' + c.en + '）· 词根 ' + c.root + ' · 五语词形 ' +
+          X.CON.map(function (l) { return l === 'logos' ? c.logos : (c.stems[l] || ''); }).join(' / ')
+      };
+    }
+    // 词形
+    var rightF = c.stems[lang];
+    var opts3 = [{ text: rightF, ok: true }];
+    var seen3 = {}; seen3[lower(rightF)] = 1;
+    var tries3 = 0;
+    while (opts3.length < 4 && tries3 < 300) {
+      tries3++;
+      var d = lex[Math.floor(Math.random() * lex.length)];
+      if (!d || !d.stems || d.id === c.id) continue;
+      var tf = d.stems[lang];
+      if (!tf || seen3[lower(tf)]) continue;
+      seen3[lower(tf)] = 1;
+      opts3.push({ text: tf, ok: false });
+    }
+    return {
+      kind: 'form', prompt: c.zh, promptZh: true,
+      sub: '「' + c.zh + '」用' + QZ_LANG_LABEL[lang] + '怎么说？（' + c.en + '）',
+      options: qzShuffle(opts3),
+      explain: '正确：' + rightF + ' · 词根 ' + c.root + ' · 其它词形 ' +
+        ['linqi', 'shangji', 'lunhui'].filter(function (l) { return l !== lang; }).map(function (l) { return QZ_LANG_LABEL[l] + ' ' + c.stems[l]; }).join(' · ')
+    };
+  }
+  function renderQuiz() {
+    var body = $('qzBody');
+    if (!body) return;
+    $('qzNo').textContent = String(Math.min(quiz.total, quiz.idx + 1));
+    $('qzTotal').textContent = String(quiz.total);
+    $('qzCorrect').textContent = String(quiz.correct);
+    $('qzStreak').textContent = String(quiz.streak);
+    $('qzBest').textContent = String(quiz.best);
+    $('qzProgBar').style.width = Math.round(quiz.idx / quiz.total * 100) + '%';
+    Array.prototype.forEach.call($('qzModes').querySelectorAll('[data-mode]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-mode') === quiz.mode);
+    });
+    renderWrongBook();
+    if (quiz.mode === 'review' && !wrongBook.length && !quiz.answered && !quiz.done) {
+      body.innerHTML = '<div class="qzSummary"><b>🎉</b><p>错题本已经清空，没有需要复习的题目了。</p>'
+        + '<div class="qzActs"><button class="btn pri" id="qzAgain" type="button">去混合练习</button></div></div>';
+      $('qzProgBar').style.width = '0%';
+      $('qzAgain').onclick = function () { startQuiz('mix'); };
+      return;
+    }
+    if (quiz.done) {
+      var total = quiz.idx || quiz.total;
+      var acc = total ? Math.round(quiz.correct / total * 100) : 0;
+      var wn = wrongBook.length;
+      body.innerHTML = '<div class="qzSummary"><b>' + quiz.correct + ' / ' + total + '</b>'
+        + '<p>正确率 ' + acc + '% · 本轮最佳连击 ' + quiz.best + '　' + (acc >= 90 ? '星渊学者！' : acc >= 70 ? '语感不错，继续保持。' : '多练几轮，词形会越来越眼熟。') + '</p>'
+        + '<div class="qzActs">'
+        + (wn ? '<button class="btn pri" id="qzReview" type="button">复习错题（' + wn + '）</button>' : '')
+        + '<button class="btn' + (wn ? '' : ' pri') + '" id="qzAgain" type="button">再来一轮</button></div></div>';
+      $('qzAgain').onclick = function () { startQuiz(quiz.mode === 'review' && !wrongBook.length ? 'mix' : quiz.mode); };
+      if ($('qzReview')) $('qzReview').onclick = function () { startQuiz('review'); };
+      return;
+    }
+    var q = quiz.q;
+    if (!q) return;
+    var html = '<div class="qzPrompt' + (q.promptZh ? ' zh' : '') + '">' + esc(q.prompt) + '</div>'
+      + '<div class="qzSub">' + esc(q.sub) + '</div><div class="qzOptions" id="qzOptions">';
+    q.options.forEach(function (o, i) {
+      html += '<button class="qzOpt" type="button" data-o="' + i + '"><kbd>' + (i + 1) + '</kbd><span>' + esc(o.text) + '</span></button>';
+    });
+    html += '</div><div class="qzFoot"><span class="qzFb" id="qzFb"></span>'
+      + '<button class="btn pri" id="qzNext" type="button" hidden>' + (quiz.idx >= quiz.total - 1 ? '查看结果' : '下一题 →') + '</button></div>';
+    body.innerHTML = html;
+    Array.prototype.forEach.call($('qzOptions').querySelectorAll('.qzOpt'), function (b) {
+      b.onclick = function () { answerQuiz(Number(b.getAttribute('data-o'))); };
+    });
+    $('qzNext').onclick = nextQuiz;
+  }
+  function answerQuiz(i) {
+    if (quiz.answered || quiz.done || !quiz.q) return;
+    var q = quiz.q, picked = q.options[i];
+    if (!picked) return;
+    quiz.answered = true;
+    var ok = !!picked.ok;
+    if (ok) {
+      quiz.correct += 1; quiz.streak += 1;
+      if (quiz.streak > quiz.best) {
+        quiz.best = quiz.streak;
+        try { localStorage.setItem(QZ_KEY, String(quiz.best)); } catch (e) {}
+      }
+      if (q.fromReview) removeWrongByKey(q.reviewKey || qzKey(q));
+    } else {
+      quiz.streak = 0;
+      addWrong(q);
+    }
+    Array.prototype.forEach.call($('qzOptions').querySelectorAll('.qzOpt'), function (b, bi) {
+      b.disabled = true;
+      if (q.options[bi].ok) b.classList.add('ok');
+      else if (bi === i) b.classList.add('bad');
+    });
+    var fb = $('qzFb');
+    if (fb) {
+      fb.className = 'qzFb ' + (ok ? 'ok' : 'bad');
+      fb.textContent = ok
+        ? ('✓ 答对了！' + (q.fromReview ? '已移出错题本。' : '') + q.explain)
+        : ('✕ 再记一下，已收入错题本 → ' + q.explain);
+    }
+    $('qzCorrect').textContent = String(quiz.correct);
+    $('qzStreak').textContent = String(quiz.streak);
+    $('qzBest').textContent = String(quiz.best);
+    renderWrongBook();
+    var btn = $('qzNext');
+    if (btn) {
+      btn.textContent = (quiz.idx >= quiz.total - 1 || (quiz.mode === 'review' && !wrongBook.length)) ? '查看结果' : '下一题 →';
+      btn.hidden = false; btn.focus();
+    }
+  }
+  function nextQuiz() {
+    if (quiz.done) return;
+    if (!quiz.answered) { toast('先选一个答案吧'); return; }
+    quiz.idx += 1;
+    if (quiz.idx >= quiz.total) { quiz.done = true; quiz.answered = false; renderQuiz(); return; }
+    quiz.q = makeQuestion(quiz.mode);
+    quiz.answered = false;
+    if (!quiz.q) { quiz.done = true; renderQuiz(); return; }
+    renderQuiz();
+  }
+  function startQuiz(mode) {
+    if (mode) quiz.mode = mode;
+    quiz.idx = 0; quiz.correct = 0; quiz.streak = 0; quiz.done = false; quiz.answered = false;
+    quiz.q = makeQuestion(quiz.mode);
+    renderQuiz();
+  }
   function switchTab(name) {
     state.tab = name;
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
@@ -946,6 +1347,7 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
     if (name === 'dict') renderDict();
     if (name === 'grammar') renderGrammar();
     if (name === 'forge') renderCustomList();
+    if (name === 'quiz') { renderWrongBook(); if (!quiz.q) startQuiz(quiz.mode); else renderQuiz(); }
   }
   function bind() {
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
@@ -983,7 +1385,12 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
     $('btnHistClear').addEventListener('click', function () {
       state.history = []; saveHistory(); renderHistory(); toast('翻译记录已清空');
     });
-    $('dictSearch').addEventListener('input', function () { state.dictQ = this.value; renderDict(); });
+    var dictTimer = 0;
+  $('dictSearch').addEventListener('input', function () {
+    var v = this.value;
+    clearTimeout(dictTimer);
+    dictTimer = setTimeout(function () { state.dictQ = v; renderDict(); }, 60);
+  });
     $('posChips').addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-pos]') : null; if (!b) return;
       state.dictPos = b.getAttribute('data-pos'); renderPosChips(); renderDict();
@@ -1008,11 +1415,37 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
       $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doForge(); } });
     });
     $('fgRoot').addEventListener('input', function () { this.value = this.value.toLowerCase().replace(/[^a-z]/g, '').slice(0, 8); });
+    $('qzModes').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-mode]') : null; if (!b || b.disabled) return;
+      startQuiz(b.getAttribute('data-mode'));
+    });
+    $('qzBookClear').addEventListener('click', function () {
+      if (!wrongBook.length) return;
+      if (!confirm('确定清空错题本？')) return;
+      clearWrongBook();
+      renderWrongBook();
+      if (quiz.mode === 'review') { quiz.q = null; startQuiz('review'); }
+      toast('错题本已清空');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (state.tab !== 'quiz') return;
+      var tg = e.target || {}, tag = String(tg.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var k = e.key;
+      if (quiz.done) { if (k === 'Enter' || k === ' ') { e.preventDefault(); startQuiz(quiz.mode); } return; }
+      if (quiz.answered) {
+        if (k === 'Enter' || k === ' ' || k === 'ArrowRight') { e.preventDefault(); nextQuiz(); }
+        return;
+      }
+      if (k >= '1' && k <= '4') { e.preventDefault(); answerQuiz(Number(k) - 1); }
+    });
   }
 
   function boot() {
     loadStore();
     bind();
+    renderWrongBook();
     initSelects();
     renderExamples();
     renderStats();
@@ -1029,5 +1462,6 @@ td.w.linqi{color:var(--linqi)} td.w.shangji{color:var(--shangji)} td.w.lunhui{co
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
+<script src="skin.js" defer></script>
 </body>
 </html>
